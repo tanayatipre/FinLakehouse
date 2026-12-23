@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: silver
+    schema: finlakehouse
+    tables:
+      - name: daily_prices_iceberg
+        columns:
+          - name: ticker
+            data_tests:
+              - not_null
+          - name: trade_date
+            data_tests:
+              - not_null
+
+      - name: company_facts_iceberg
+        columns:
+          - name: cik
+            data_tests:
+              - not_null
+          - name: concept
+            data_tests:
+              - not_null
+          - name: value
+            data_tests:
+              - not_null
+
+      - name: filing_chunks_iceberg
+        columns:
+          - name: chunk_id
+            data_tests:
+              - not_null
+              - unique
+          - name: text
+            data_tests:
+              - not_null
+              
+      - name: fact_filing_risks_iceberg

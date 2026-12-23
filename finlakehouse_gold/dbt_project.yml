@@ -1,0 +1,20 @@
+name: finlakehouse_gold
+version: "1.0.0"
+config-version: 2
+
+profile: finlakehouse_gold
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  finlakehouse_gold:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

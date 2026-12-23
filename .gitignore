@@ -19,9 +19,29 @@ datasets/
 *.csv
 *.jsonl
 
+# Downloaded data
+data/
+
 # Logs
 *.log
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Logs and runtime files
+logs/
+*.log
+
+# dbt generated files
+finlakehouse_gold/target/
+finlakehouse_gold/dbt_packages/
+
+# Credentials and certificates
+.aws/
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.bak

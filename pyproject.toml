@@ -1,0 +1,42 @@
+[project]
+name = "finlakehouse"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "annotated-types==0.8.0",
+    "beautifulsoup4==4.15.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "colorama==0.4.6",
+    "dbt-athena>=0.0.5",
+    "dbt-core>=2.0.0rc15",
+    "google-genai>=3.12.0",
+    "idna==3.22",
+    "iniconfig==2.3.1",
+    "lxml==6.2.1",
+    "numpy==2.5.5",
+    "openai>=3.76.1",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "pluggy==1.7.0",
+    "pyarrow>=26.0.1",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "pygments==2.21.0",
+    "pyspark==3.5.7",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "python-dotenv==1.2.4",
+    "requests==2.34.2",
+    "soupsieve==4.1.5",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "tzdata==2026.6",
+    "urllib3==2.8.0",
+    "yfinance>=1.8.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "finlakehouse_gold",
+]

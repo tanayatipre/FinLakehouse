@@ -1,0 +1,81 @@
+
+version: 2
+
+models:
+  - name: dim_company
+    columns:
+      - name: cik
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_daily_market
+    columns:
+      - name: ticker
+        data_tests:
+          - not_null
+      - name: trade_date
+        data_tests:
+          - not_null
+
+  - name: fact_financial_metrics
+    columns:
+      - name: cik
+        data_tests:
+          - not_null
+      - name: concept
+        data_tests:
+          - not_null
+
+  - name: stg_filing_chunks
+    columns:
+      - name: chunk_id
+        data_tests:
+          - not_null
+          - unique
+      - name: text
+        data_tests:
+          - not_null
+
+  - name: stg_filing_risks
+    columns:
+      - name: ticker
+        data_tests:
+          - not_null
+      - name: cik
+        data_tests:
+          - not_null
+      - name: chunk_id
+        data_tests:
+          - not_null
+      - name: severity
+        data_tests:
+          - not_null
+      - name: risk_domain
+        data_tests:
+          - not_null
+      - name: evidence_quote
+        data_tests:
+          - not_null
+
+  - name: fact_filing_risks
+    columns:
+      - name: cik
+        data_tests:
+          - not_null
+      - name: filing_date
+        data_tests:
+          - not_null
+      - name: severity
+        data_tests:
+          - not_null
+      - name: risk_domain
+        data_tests:
+          - not_null
